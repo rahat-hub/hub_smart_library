@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../constants/app_colors.dart';
 import '../../constants/app_strings.dart';
 import '../../controllers/dashboard_controller.dart';
@@ -22,7 +23,8 @@ class NotificationScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final NotificationController controller = Get.put(NotificationController());
-    final DashboardController dashboardController = Get.isRegistered<DashboardController>()
+    final DashboardController dashboardController =
+        Get.isRegistered<DashboardController>()
         ? Get.find<DashboardController>()
         : Get.put(DashboardController());
 
@@ -41,9 +43,21 @@ class NotificationScreen extends StatelessWidget {
         desktop: _buildDesktopLayout(context, controller, dashboardController),
       ),
       bottomNavigationBar: ResponsiveLayout(
-        mobile: DashboardBottomNav(controller: dashboardController, isTablet: false, activeIndex: 2),
-        tablet: DashboardBottomNav(controller: dashboardController, isTablet: true, activeIndex: 2),
-        desktop: DashboardBottomNav(controller: dashboardController, isTablet: true, activeIndex: 2),
+        mobile: DashboardBottomNav(
+          controller: dashboardController,
+          isTablet: false,
+          activeIndex: 2,
+        ),
+        tablet: DashboardBottomNav(
+          controller: dashboardController,
+          isTablet: true,
+          activeIndex: 2,
+        ),
+        desktop: DashboardBottomNav(
+          controller: dashboardController,
+          isTablet: true,
+          activeIndex: 2,
+        ),
       ),
     );
   }
@@ -61,13 +75,22 @@ class NotificationScreen extends StatelessWidget {
           Expanded(
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
-              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 6.0),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16.0,
+                vertical: 6.0,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  NotificationSubHeader(controller: controller, isTablet: false),
+                  NotificationSubHeader(
+                    controller: controller,
+                    isTablet: false,
+                  ),
                   const SizedBox(height: 12),
-                  NotificationFilterChips(controller: controller, isTablet: false),
+                  NotificationFilterChips(
+                    controller: controller,
+                    isTablet: false,
+                  ),
                   const SizedBox(height: 14),
                   _buildNotificationList(controller, isTablet: false),
                   const SizedBox(height: 16),
@@ -104,9 +127,15 @@ class NotificationScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    NotificationSubHeader(controller: controller, isTablet: true),
+                    NotificationSubHeader(
+                      controller: controller,
+                      isTablet: true,
+                    ),
                     const SizedBox(height: 14),
-                    NotificationFilterChips(controller: controller, isTablet: true),
+                    NotificationFilterChips(
+                      controller: controller,
+                      isTablet: true,
+                    ),
                     const SizedBox(height: 16),
                     _buildNotificationList(controller, isTablet: true),
                     const SizedBox(height: 18),
@@ -144,7 +173,10 @@ class NotificationScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    NotificationSubHeader(controller: controller, isTablet: true),
+                    NotificationSubHeader(
+                      controller: controller,
+                      isTablet: true,
+                    ),
                     const SizedBox(height: 16),
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -155,9 +187,15 @@ class NotificationScreen extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              NotificationFilterChips(controller: controller, isTablet: true),
+                              NotificationFilterChips(
+                                controller: controller,
+                                isTablet: true,
+                              ),
                               const SizedBox(height: 16),
-                              _buildNotificationList(controller, isTablet: true),
+                              _buildNotificationList(
+                                controller,
+                                isTablet: true,
+                              ),
                             ],
                           ),
                         ),
@@ -168,9 +206,7 @@ class NotificationScreen extends StatelessWidget {
                         const Expanded(
                           flex: 4,
                           child: Column(
-                            children: [
-                              HelpDeskFooterCard(isTablet: true),
-                            ],
+                            children: [HelpDeskFooterCard(isTablet: true)],
                           ),
                         ),
                       ],

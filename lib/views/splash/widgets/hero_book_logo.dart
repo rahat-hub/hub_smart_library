@@ -190,6 +190,8 @@ class DashedCirclePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (size.width <= 0 || size.height <= 0) return;
+
     final double radius = size.width / 2;
     final Paint paint = Paint()
       ..color = color
@@ -197,7 +199,11 @@ class DashedCirclePainter extends CustomPainter {
       ..style = PaintingStyle.stroke;
 
     final double circumference = 2 * math.pi * radius;
-    final int dashCount = (circumference / (dashLength + gapLength)).floor();
+    final double interval = dashLength + gapLength;
+    if (interval <= 0 || circumference <= 0) return;
+
+    final int dashCount = (circumference / interval).floor();
+    if (dashCount <= 0) return;
     final double adjustedInterval = circumference / dashCount;
     final double dashAngle = (dashLength / adjustedInterval) * (2 * math.pi / dashCount);
     final double totalSegmentAngle = 2 * math.pi / dashCount;

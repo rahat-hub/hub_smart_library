@@ -490,7 +490,7 @@ class AcademicInfoSection extends StatelessWidget {
                   ],
                 ),
               ),
-              if (badge != null) badge,
+              ?badge,
             ],
           ),
 

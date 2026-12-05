@@ -58,7 +58,7 @@ class SplashScreen extends StatelessWidget {
                       children: [
                         const Icon(
                           Icons.account_balance_rounded,
-                          size: 15,
+                          size: 25,
                           color: Color(0xFF7DD3FC),
                         ),
                         const SizedBox(width: 8),

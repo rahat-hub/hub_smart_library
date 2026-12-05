@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../constants/app_colors.dart';
 import '../../controllers/registration_controller.dart';
 import 'widgets/academic_info_section.dart';
 import 'widgets/registration_app_bar.dart';

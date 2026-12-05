@@ -159,6 +159,8 @@ class LibraryServerCard extends StatelessWidget {
 class LibraryInteriorPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
+    if (size.width <= 0 || size.height <= 0) return;
+
     final paint = Paint()
       ..color = Colors.white.withValues(alpha: 0.04)
       ..style = PaintingStyle.stroke
@@ -166,10 +168,12 @@ class LibraryInteriorPainter extends CustomPainter {
 
     // Perspective lines simulating aisles and mezzanine architecture
     final centerX = size.width / 2;
-    for (double i = 0; i <= size.width; i += size.width / 8) {
+    const int divisions = 8;
+    for (int idx = 0; idx <= divisions; idx++) {
+      final double x = (size.width / divisions) * idx;
       canvas.drawLine(
         Offset(centerX, 15),
-        Offset(i, size.height),
+        Offset(x, size.height),
         paint,
       );
     }
