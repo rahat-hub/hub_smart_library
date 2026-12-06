@@ -13,6 +13,16 @@ enum BookCoverStyle {
   operatingSystemsDino,
   discreteMathRosen,
   algorithmsClrs,
+  electricCircuits,
+  microelectronicCircuits,
+  powerSystemAnalysis,
+  electricMachinery,
+  signalsAndSystems,
+  financialAccounting,
+  corporateFinance,
+  principlesOfMarketing,
+  managementRobbins,
+  principlesOfEconomics,
 }
 
 class BookModel {

@@ -4,6 +4,7 @@ import '../../../constants/app_colors.dart';
 import '../../../constants/app_strings.dart';
 import '../../../constants/app_styles.dart';
 import '../../../controllers/dashboard_controller.dart';
+import '../../../routes/app_routes.dart';
 import 'popular_book_card.dart';
 
 class PopularBooksSection extends StatelessWidget {
@@ -25,30 +26,41 @@ class PopularBooksSection extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Row(
-              children: [
-                Container(
-                  width: 4,
-                  height: 18,
-                  decoration: BoxDecoration(
-                    color: AppColors.tealBrand,
-                    borderRadius: BorderRadius.circular(2),
+            Expanded(
+              child: Row(
+                children: [
+                  Container(
+                    width: 4,
+                    height: 18,
+                    decoration: BoxDecoration(
+                      color: AppColors.tealBrand,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
                   ),
-                ),
-                const SizedBox(width: 8),
-                Text(
-                  AppStrings.popularBooksSectionTitle,
-                  style: AppStyles.sectionTitle,
-                ),
-              ],
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      AppStrings.popularBooksSectionTitle,
+                      style: AppStyles.sectionTitle,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              ),
             ),
-            GestureDetector(
-              onTap: () {
-                // View all popular books
-              },
-              child: Text(
-                AppStrings.seeAll,
-                style: AppStyles.sectionAction,
+            const SizedBox(width: 8),
+            InkWell(
+              onTap: () => Get.toNamed(AppRoutes.popularBooks),
+              borderRadius: BorderRadius.circular(8),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 6,
+                  vertical: 4,
+                ),
+                child: Text(
+                  AppStrings.seeAll,
+                  style: AppStyles.sectionAction,
+                ),
               ),
             ),
           ],

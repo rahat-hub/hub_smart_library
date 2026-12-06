@@ -102,6 +102,8 @@ class BookCoverWidget extends StatelessWidget {
         return const Color(0xFFF1F5F9);
       case BookCoverStyle.algorithmsClrs:
         return const Color(0xFF13366C);
+      default:
+        return _themedCoverSpecs[activeStyle]?.bgStart ?? const Color(0xFF13366C);
     }
   }
 
@@ -131,6 +133,12 @@ class BookCoverWidget extends StatelessWidget {
         return _buildDiscreteMathCover();
       case BookCoverStyle.algorithmsClrs:
         return _buildAlgorithmsCover();
+      default:
+        final spec = _themedCoverSpecs[activeStyle];
+        if (spec != null) {
+          return _buildThemedCover(spec);
+        }
+        return _buildAlgorithmsCover();
     }
   }
 
@@ -148,7 +156,7 @@ class BookCoverWidget extends StatelessWidget {
           ],
         ),
       ),
-      padding: EdgeInsets.all(isThumbnail ? 5 : 14),
+      padding: EdgeInsets.all(isThumbnail ? 5 : isCompact ? 8 : 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -157,14 +165,14 @@ class BookCoverWidget extends StatelessWidget {
             'Designing\nData-Intensive\nApplications',
             style: TextStyle(
               color: Colors.white,
-              fontSize: isThumbnail ? 6.5 : 13.5,
+              fontSize: isThumbnail ? 6.5 : isCompact ? 10.0 : 13.5,
               fontWeight: FontWeight.w800,
               height: 1.15,
             ),
             maxLines: 3,
             overflow: TextOverflow.ellipsis,
           ),
-          if (!isThumbnail) ...[
+          if (!isThumbnail && !isCompact) ...[
             const SizedBox(height: 6),
             const Text(
               'THE BIG IDEAS BEHIND RELIABLE,\nSCALABLE, AND MAINTAINABLE SYSTEMS',
@@ -183,7 +191,7 @@ class BookCoverWidget extends StatelessWidget {
           Center(
             child: Icon(
               Icons.hub_outlined,
-              size: isThumbnail ? 16 : 48,
+              size: isThumbnail ? 16 : isCompact ? 28 : 48,
               color: const Color(0xFF38BDF8).withValues(alpha: 0.8),
             ),
           ),
@@ -192,7 +200,7 @@ class BookCoverWidget extends StatelessWidget {
             'Martin Kleppmann',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.9),
-              fontSize: isThumbnail ? 5.5 : 10,
+              fontSize: isThumbnail ? 5.5 : isCompact ? 8.0 : 10,
               fontWeight: FontWeight.w600,
             ),
             maxLines: 1,
@@ -207,11 +215,11 @@ class BookCoverWidget extends StatelessWidget {
   Widget _buildDeepLearningCover() {
     return Container(
       color: const Color(0xFFFAF7F2),
-      padding: EdgeInsets.all(isThumbnail ? 5 : 14),
+      padding: EdgeInsets.all(isThumbnail ? 5 : isCompact ? 8 : 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (!isThumbnail)
+          if (!isThumbnail && !isCompact)
             Row(
               children: [
                 Container(
@@ -234,12 +242,12 @@ class BookCoverWidget extends StatelessWidget {
                 ),
               ],
             ),
-          if (!isThumbnail) const SizedBox(height: 8),
+          if (!isThumbnail && !isCompact) const SizedBox(height: 8),
           Text(
             'DEEP\nLEARNING',
             style: TextStyle(
               color: const Color(0xFF0F172A),
-              fontSize: isThumbnail ? 7 : 13.5,
+              fontSize: isThumbnail ? 7 : isCompact ? 10.5 : 13.5,
               fontWeight: FontWeight.w900,
               height: 1.1,
             ),
@@ -247,12 +255,12 @@ class BookCoverWidget extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
           ),
           if (!isThumbnail) ...[
-            const SizedBox(height: 4),
-            const Text(
+            SizedBox(height: isCompact ? 2 : 4),
+            Text(
               'SECOND EDITION',
               style: TextStyle(
-                color: Color(0xFF2563EB),
-                fontSize: 7.5,
+                color: const Color(0xFF2563EB),
+                fontSize: isCompact ? 6.5 : 7.5,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -260,14 +268,14 @@ class BookCoverWidget extends StatelessWidget {
           const Spacer(),
           Center(
             child: Container(
-              padding: EdgeInsets.all(isThumbnail ? 3 : 8),
+              padding: EdgeInsets.all(isThumbnail ? 3 : isCompact ? 5 : 8),
               decoration: BoxDecoration(
                 color: const Color(0xFFF1E9DB),
                 borderRadius: BorderRadius.circular(6),
               ),
               child: Icon(
                 Icons.psychology_rounded,
-                size: isThumbnail ? 16 : 42,
+                size: isThumbnail ? 16 : isCompact ? 26 : 42,
                 color: const Color(0xFF475569),
               ),
             ),
@@ -277,7 +285,7 @@ class BookCoverWidget extends StatelessWidget {
             'François Chollet',
             style: TextStyle(
               color: const Color(0xFF334155),
-              fontSize: isThumbnail ? 5.5 : 10,
+              fontSize: isThumbnail ? 5.5 : isCompact ? 8.0 : 10,
               fontWeight: FontWeight.w600,
             ),
             maxLines: 1,
@@ -301,7 +309,7 @@ class BookCoverWidget extends StatelessWidget {
           ],
         ),
       ),
-      padding: EdgeInsets.all(isThumbnail ? 5 : 14),
+      padding: EdgeInsets.all(isThumbnail ? 5 : isCompact ? 8 : 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -309,14 +317,14 @@ class BookCoverWidget extends StatelessWidget {
             'MICROSERVICES\nPATTERNS',
             style: TextStyle(
               color: Colors.white,
-              fontSize: isThumbnail ? 6.5 : 13.5,
+              fontSize: isThumbnail ? 6.5 : isCompact ? 10.0 : 13.5,
               fontWeight: FontWeight.w900,
               height: 1.15,
             ),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
-          if (!isThumbnail) ...[
+          if (!isThumbnail && !isCompact) ...[
             const SizedBox(height: 4),
             const Text(
               'WITH EXAMPLES IN JAVA',
@@ -331,7 +339,7 @@ class BookCoverWidget extends StatelessWidget {
           Center(
             child: Icon(
               Icons.lan_outlined,
-              size: isThumbnail ? 16 : 44,
+              size: isThumbnail ? 16 : isCompact ? 28 : 44,
               color: const Color(0xFF38BDF8),
             ),
           ),
@@ -340,7 +348,7 @@ class BookCoverWidget extends StatelessWidget {
             'Chris Richardson',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.9),
-              fontSize: isThumbnail ? 5.5 : 10,
+              fontSize: isThumbnail ? 5.5 : isCompact ? 8.0 : 10,
               fontWeight: FontWeight.w600,
             ),
             maxLines: 1,
@@ -367,6 +375,7 @@ class BookCoverWidget extends StatelessWidget {
       padding: EdgeInsets.all(isThumbnail ? 5 : 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
           Text(
             'Introduction to\nAlgorithms',
@@ -856,4 +865,191 @@ class BookCoverWidget extends StatelessWidget {
       ),
     );
   }
+
+  static const Map<BookCoverStyle, _BookCoverSpec> _themedCoverSpecs = {
+    BookCoverStyle.electricCircuits: _BookCoverSpec(
+      shortTitle: 'ELECTRIC\nCIRCUITS',
+      fullTitle: 'FUNDAMENTALS OF\nELECTRIC CIRCUITS',
+      subtitle: 'ALEXANDER • SADIKU',
+      author: 'Alexander & Sadiku',
+      bgStart: Color(0xFF0F3D3E),
+      bgEnd: Color(0xFF0A2426),
+      accentColor: Color(0xFF2DD4BF),
+      icon: Icons.electrical_services_rounded,
+    ),
+    BookCoverStyle.microelectronicCircuits: _BookCoverSpec(
+      shortTitle: 'MICRO\nELECTRONICS',
+      fullTitle: 'MICROELECTRONIC\nCIRCUITS',
+      subtitle: 'SEDRA • SMITH',
+      author: 'Sedra & Smith',
+      bgStart: Color(0xFF1E3A8A),
+      bgEnd: Color(0xFF0F172A),
+      accentColor: Color(0xFF60A5FA),
+      icon: Icons.memory_rounded,
+    ),
+    BookCoverStyle.powerSystemAnalysis: _BookCoverSpec(
+      shortTitle: 'POWER\nSYSTEMS',
+      fullTitle: 'POWER SYSTEM\nANALYSIS',
+      subtitle: 'GRAINGER • STEVENSON',
+      author: 'Grainger & Stevenson',
+      bgStart: Color(0xFF312E81),
+      bgEnd: Color(0xFF1E1B4B),
+      accentColor: Color(0xFFA5B4FC),
+      icon: Icons.bolt_rounded,
+    ),
+    BookCoverStyle.electricMachinery: _BookCoverSpec(
+      shortTitle: 'ELECTRIC\nMACHINERY',
+      fullTitle: 'ELECTRIC MACHINERY\nFUNDAMENTALS',
+      subtitle: 'STEPHEN J. CHAPMAN',
+      author: 'S. J. Chapman',
+      bgStart: Color(0xFF134E4A),
+      bgEnd: Color(0xFF042F2E),
+      accentColor: Color(0xFF5EEAD4),
+      icon: Icons.settings_input_component_rounded,
+    ),
+    BookCoverStyle.signalsAndSystems: _BookCoverSpec(
+      shortTitle: 'SIGNALS &\nSYSTEMS',
+      fullTitle: 'SIGNALS AND\nSYSTEMS',
+      subtitle: 'OPPENHEIM • WILLSKY',
+      author: 'Oppenheim & Willsky',
+      bgStart: Color(0xFF0C4A6E),
+      bgEnd: Color(0xFF082F49),
+      accentColor: Color(0xFF38BDF8),
+      icon: Icons.graphic_eq_rounded,
+    ),
+    BookCoverStyle.financialAccounting: _BookCoverSpec(
+      shortTitle: 'FINANCIAL\nACCOUNTING',
+      fullTitle: 'PRINCIPLES OF\nFINANCIAL ACCOUNTING',
+      subtitle: 'WEYGANDT • KIMMEL',
+      author: 'Weygandt & Kimmel',
+      bgStart: Color(0xFF3F2E18),
+      bgEnd: Color(0xFF1F160A),
+      accentColor: Color(0xFFFBBF24),
+      icon: Icons.account_balance_wallet_outlined,
+    ),
+    BookCoverStyle.corporateFinance: _BookCoverSpec(
+      shortTitle: 'CORPORATE\nFINANCE',
+      fullTitle: 'PRINCIPLES OF\nCORPORATE FINANCE',
+      subtitle: 'BREALEY • MYERS • ALLEN',
+      author: 'Brealey & Myers',
+      bgStart: Color(0xFF14532D),
+      bgEnd: Color(0xFF052E16),
+      accentColor: Color(0xFF4ADE80),
+      icon: Icons.trending_up_rounded,
+    ),
+    BookCoverStyle.principlesOfMarketing: _BookCoverSpec(
+      shortTitle: 'MARKETING\nPRINCIPLES',
+      fullTitle: 'PRINCIPLES OF\nMARKETING',
+      subtitle: 'KOTLER • ARMSTRONG',
+      author: 'Philip Kotler',
+      bgStart: Color(0xFF7C2D12),
+      bgEnd: Color(0xFF431407),
+      accentColor: Color(0xFFFB923C),
+      icon: Icons.campaign_rounded,
+    ),
+    BookCoverStyle.managementRobbins: _BookCoverSpec(
+      shortTitle: 'MANAGE-\nMENT',
+      fullTitle: 'MANAGEMENT\nGLOBAL EDITION',
+      subtitle: 'ROBBINS • COULTER',
+      author: 'Robbins & Coulter',
+      bgStart: Color(0xFF4C1D95),
+      bgEnd: Color(0xFF2E1065),
+      accentColor: Color(0xFFC084FC),
+      icon: Icons.groups_rounded,
+    ),
+    BookCoverStyle.principlesOfEconomics: _BookCoverSpec(
+      shortTitle: 'ECONO-\nMICS',
+      fullTitle: 'PRINCIPLES OF\nECONOMICS',
+      subtitle: 'N. GREGORY MANKIW',
+      author: 'N. Gregory Mankiw',
+      bgStart: Color(0xFF1E293B),
+      bgEnd: Color(0xFF0F172A),
+      accentColor: Color(0xFF94A3B8),
+      icon: Icons.pie_chart_outline_rounded,
+    ),
+  };
+
+  Widget _buildThemedCover(_BookCoverSpec spec) {
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [spec.bgStart, spec.bgEnd],
+        ),
+      ),
+      padding: EdgeInsets.all(isThumbnail ? 4 : isCompact ? 8 : 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            isThumbnail ? spec.shortTitle : spec.fullTitle,
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: isThumbnail ? 6.0 : isCompact ? 9.5 : 12.0,
+              fontWeight: FontWeight.w800,
+              height: 1.12,
+            ),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+          if (!isThumbnail && !isCompact) ...[
+            const SizedBox(height: 5),
+            Text(
+              spec.subtitle,
+              style: TextStyle(
+                color: spec.accentColor,
+                fontSize: 7.0,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.4,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
+          const Spacer(),
+          Center(
+            child: Icon(
+              spec.icon,
+              size: isThumbnail ? 15 : isCompact ? 26 : 40,
+              color: spec.accentColor,
+            ),
+          ),
+          const Spacer(),
+          Text(
+            spec.author,
+            style: TextStyle(
+              color: Colors.white.withValues(alpha: 0.9),
+              fontSize: isThumbnail ? 5.0 : isCompact ? 7.5 : 9.5,
+              fontWeight: FontWeight.w600,
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BookCoverSpec {
+  final String shortTitle;
+  final String fullTitle;
+  final String subtitle;
+  final String author;
+  final Color bgStart;
+  final Color bgEnd;
+  final Color accentColor;
+  final IconData icon;
+
+  const _BookCoverSpec({
+    required this.shortTitle,
+    required this.fullTitle,
+    required this.subtitle,
+    required this.author,
+    required this.bgStart,
+    required this.bgEnd,
+    required this.accentColor,
+    required this.icon,
+  });
 }

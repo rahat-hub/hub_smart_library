@@ -98,6 +98,7 @@ class BookCoverShowcaseWidget extends StatelessWidget {
                       width: width * 0.72,
                       height: double.infinity,
                       borderRadius: 6,
+                      isCompact: true,
                     ),
 
                     // "CS Core" badge on top left of the book
