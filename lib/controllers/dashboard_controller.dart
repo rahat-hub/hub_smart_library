@@ -4,6 +4,7 @@ import '../constants/app_colors.dart';
 import '../constants/app_strings.dart';
 import '../models/book_model.dart';
 import '../routes/app_routes.dart';
+import 'session_controller.dart';
 
 class DashboardController extends GetxController {
   final RxInt currentNavIndex = 0.obs;
@@ -11,12 +12,24 @@ class DashboardController extends GetxController {
   final RxString searchQuery = ''.obs;
   TextEditingController searchController = TextEditingController();
 
-  // Student details
-  final RxString studentName = 'তাজুল ইসলাম'.obs;
-  final RxString studentId = 'CSE-2021-042'.obs;
-  final RxString sessionYear = '২০২৪-২৫'.obs;
+  // Student details (synced from active SessionController)
+  final RxString studentName = ''.obs;
+  final RxString studentId = ''.obs;
+  final RxString studentDepartment = ''.obs;
+  final RxString sessionYear = ''.obs;
   final RxInt borrowedCount = 3.obs;
   final RxString pendingFine = '৳০.০০'.obs;
+
+  void syncFromSession() {
+    final student = SessionController.to.currentStudent.value;
+    final isEn = AppStrings.isEnglish;
+    studentName.value = isEn ? student.nameEn : student.nameBn;
+    studentId.value = student.studentId;
+    studentDepartment.value = isEn ? student.departmentEn : student.departmentBn;
+    sessionYear.value = isEn ? student.sessionEn : student.sessionBn;
+    borrowedCount.value = student.activeIssuedBooks;
+    pendingFine.value = AppStrings.formatCurrency(student.currentFineAmount);
+  }
 
   // Categories list (All Books + 3 active departments)
   List<String> get categories => [
@@ -36,6 +49,7 @@ class DashboardController extends GetxController {
   void onInit() {
     super.onInit();
     searchController = TextEditingController();
+    syncFromSession();
 
     popularBooks = <BookModel>[
       BookModel(
@@ -875,9 +889,9 @@ class DashboardController extends GetxController {
                           color: Colors.white.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: const Text(
-                          'সেশন ২০২৪-২৫',
-                          style: TextStyle(color: Colors.white, fontSize: 11),
+                        child: Text(
+                          '${AppStrings.isEnglish ? "Session" : "সেশন"} ${sessionYear.value}',
+                          style: const TextStyle(color: Colors.white, fontSize: 11),
                         ),
                       ),
                     ],
@@ -899,34 +913,40 @@ class DashboardController extends GetxController {
                         ),
                       ),
                       const SizedBox(width: 14),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            studentName.value,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 17,
-                              fontWeight: FontWeight.bold,
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              studentName.value,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 17,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            'ID: ${studentId.value}',
-                            style: const TextStyle(
-                              color: Color(0xFFBAE6FD),
-                              fontSize: 13,
-                              fontWeight: FontWeight.w500,
+                            const SizedBox(height: 2),
+                            Text(
+                              'ID: ${studentId.value}',
+                              style: const TextStyle(
+                                color: Color(0xFFBAE6FD),
+                                fontSize: 13,
+                                fontWeight: FontWeight.w500,
+                              ),
                             ),
-                          ),
-                          const Text(
-                            'Dept: Computer Science & Engineering',
-                            style: TextStyle(
-                              color: Color(0xFFD1E6FF),
-                              fontSize: 11,
+                            Text(
+                              'Dept: ${studentDepartment.value}',
+                              style: const TextStyle(
+                                color: Color(0xFFD1E6FF),
+                                fontSize: 11,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ],
                   ),

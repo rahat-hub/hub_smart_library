@@ -70,7 +70,9 @@ class PriorityReadingCard extends StatelessWidget {
                 ],
               ),
               Text(
-                AppStrings.remainingDays4,
+                AppStrings.isEnglish
+                    ? 'Due in ${profile.priorityBookRemainingDays} days'
+                    : 'মেয়াদ বাকি: ${AppStrings.toBengaliNumber(profile.priorityBookRemainingDays)} দিন',
                 style: TextStyle(
                   color: const Color(0xFFD97706),
                   fontSize: isTablet ? 12 : 11,

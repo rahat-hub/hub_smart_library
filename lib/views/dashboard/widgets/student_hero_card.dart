@@ -69,9 +69,13 @@ class StudentHeroCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 6),
-                    Text(
-                      AppStrings.isEnglish ? 'Academic Session 2024-25' : 'একাডেমিক সেশন ২০২৪-২৫',
-                      style: AppStyles.heroSessionTag,
+                    Obx(
+                      () => Text(
+                        AppStrings.isEnglish
+                            ? 'Academic Session ${controller.sessionYear.value}'
+                            : 'একাডেমিক সেশন ${controller.sessionYear.value}',
+                        style: AppStyles.heroSessionTag,
+                      ),
                     ),
                   ],
                 ),

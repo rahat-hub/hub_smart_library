@@ -17,6 +17,19 @@ class LibraryActivityGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final String activeIssuedStat = AppStrings.isEnglish
+        ? profile.activeIssuedBooks.toString().padLeft(2, '0')
+        : '${AppStrings.toBengaliNumber(profile.activeIssuedBooks.toString().padLeft(2, '0'))} টি';
+    final String totalBorrowedStat = AppStrings.isEnglish
+        ? profile.totalBorrowedBooks.toString().padLeft(2, '0')
+        : '${AppStrings.toBengaliNumber(profile.totalBorrowedBooks.toString().padLeft(2, '0'))} টি';
+    final String returnRateStat = AppStrings.isEnglish
+        ? '${profile.onTimeReturnRate}%'
+        : '${AppStrings.toBengaliNumber(profile.onTimeReturnRate)}%';
+    final String currentFineStat =
+        AppStrings.formatCurrency(profile.currentFineAmount);
+    final bool hasFine = profile.currentFineAmount > 0;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -77,7 +90,7 @@ class LibraryActivityGrid extends StatelessWidget {
                       tagText: AppStrings.active,
                       tagBg: const Color(0xFFDCFCE7),
                       tagTextColor: const Color(0xFF16A34A),
-                      stat: AppStrings.currentIssuedCountLabel,
+                      stat: activeIssuedStat,
                       label: AppStrings.currentIssuedSubtitle,
                     ),
                   ),
@@ -90,7 +103,7 @@ class LibraryActivityGrid extends StatelessWidget {
                       tagText: AppStrings.total,
                       tagBg: const Color(0xFFE0E7FF),
                       tagTextColor: const Color(0xFF4338CA),
-                      stat: AppStrings.totalBorrowedCountLabel,
+                      stat: totalBorrowedStat,
                       label: AppStrings.totalBorrowedSubtitle,
                     ),
                   ),
@@ -101,7 +114,7 @@ class LibraryActivityGrid extends StatelessWidget {
                       iconColor: const Color(0xFF2563EB),
                       iconBg: const Color(0xFFEFF6FF),
                       showRing: true,
-                      stat: AppStrings.onTimeReturnRateLabel,
+                      stat: returnRateStat,
                       label: AppStrings.onTimeReturnRateSubtitle,
                     ),
                   ),
@@ -111,10 +124,14 @@ class LibraryActivityGrid extends StatelessWidget {
                       icon: Icons.account_balance_wallet_outlined,
                       iconColor: const Color(0xFF0D9488),
                       iconBg: const Color(0xFFCCFBF1),
-                      tagText: AppStrings.paid,
-                      tagBg: const Color(0xFFDCFCE7),
-                      tagTextColor: const Color(0xFF16A34A),
-                      stat: AppStrings.currentFineLabel,
+                      tagText: hasFine ? AppStrings.due : AppStrings.paid,
+                      tagBg: hasFine
+                          ? const Color(0xFFFEE2E2)
+                          : const Color(0xFFDCFCE7),
+                      tagTextColor: hasFine
+                          ? const Color(0xFFDC2626)
+                          : const Color(0xFF16A34A),
+                      stat: currentFineStat,
                       label: AppStrings.currentFineSubtitle,
                     ),
                   ),
@@ -135,7 +152,7 @@ class LibraryActivityGrid extends StatelessWidget {
                         tagText: AppStrings.active,
                         tagBg: const Color(0xFFDCFCE7),
                         tagTextColor: const Color(0xFF16A34A),
-                        stat: AppStrings.currentIssuedCountLabel,
+                        stat: activeIssuedStat,
                         label: AppStrings.currentIssuedSubtitle,
                       ),
                     ),
@@ -148,7 +165,7 @@ class LibraryActivityGrid extends StatelessWidget {
                         tagText: AppStrings.total,
                         tagBg: const Color(0xFFE0E7FF),
                         tagTextColor: const Color(0xFF4338CA),
-                        stat: AppStrings.totalBorrowedCountLabel,
+                        stat: totalBorrowedStat,
                         label: AppStrings.totalBorrowedSubtitle,
                       ),
                     ),
@@ -163,7 +180,7 @@ class LibraryActivityGrid extends StatelessWidget {
                         iconColor: const Color(0xFF2563EB),
                         iconBg: const Color(0xFFEFF6FF),
                         showRing: true,
-                        stat: AppStrings.onTimeReturnRateLabel,
+                        stat: returnRateStat,
                         label: AppStrings.onTimeReturnRateSubtitle,
                       ),
                     ),
@@ -173,10 +190,14 @@ class LibraryActivityGrid extends StatelessWidget {
                         icon: Icons.account_balance_wallet_outlined,
                         iconColor: const Color(0xFF0D9488),
                         iconBg: const Color(0xFFCCFBF1),
-                        tagText: AppStrings.paid,
-                        tagBg: const Color(0xFFDCFCE7),
-                        tagTextColor: const Color(0xFF16A34A),
-                        stat: AppStrings.currentFineLabel,
+                        tagText: hasFine ? AppStrings.due : AppStrings.paid,
+                        tagBg: hasFine
+                            ? const Color(0xFFFEE2E2)
+                            : const Color(0xFFDCFCE7),
+                        tagTextColor: hasFine
+                            ? const Color(0xFFDC2626)
+                            : const Color(0xFF16A34A),
+                        stat: currentFineStat,
                         label: AppStrings.currentFineSubtitle,
                       ),
                     ),

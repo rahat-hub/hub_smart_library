@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import '../../constants/app_colors.dart';
 import '../../controllers/dashboard_controller.dart';
 import '../../controllers/profile_controller.dart';
+import '../../controllers/session_controller.dart';
 import '../../widgets/responsive_layout.dart';
 import '../dashboard/widgets/dashboard_app_bar.dart';
 import '../dashboard/widgets/dashboard_bottom_nav.dart';
@@ -40,11 +41,25 @@ class ProfileScreen extends StatelessWidget {
         tablet: _buildTabletLayout(context, controller, dashboardController),
         desktop: _buildDesktopLayout(context, controller, dashboardController),
       ),
-      bottomNavigationBar: ResponsiveLayout(
-        mobile: DashboardBottomNav(controller: dashboardController, isTablet: false, activeIndex: 3),
-        tablet: DashboardBottomNav(controller: dashboardController, isTablet: true, activeIndex: 3),
-        desktop: DashboardBottomNav(controller: dashboardController, isTablet: true, activeIndex: 3),
-      ),
+      bottomNavigationBar: SessionController.to.isAdminLoggedIn.value
+          ? null
+          : ResponsiveLayout(
+              mobile: DashboardBottomNav(
+                controller: dashboardController,
+                isTablet: false,
+                activeIndex: 3,
+              ),
+              tablet: DashboardBottomNav(
+                controller: dashboardController,
+                isTablet: true,
+                activeIndex: 3,
+              ),
+              desktop: DashboardBottomNav(
+                controller: dashboardController,
+                isTablet: true,
+                activeIndex: 3,
+              ),
+            ),
     );
   }
 
@@ -67,27 +82,35 @@ class ProfileScreen extends StatelessWidget {
                 children: [
                   const ProfileHeaderBar(isTablet: false),
                   const SizedBox(height: 14),
-                  DigitalSmartPassCard(
-                    profile: controller.profile.value,
-                    controller: controller,
-                    isTablet: false,
-                  ),
-                  const SizedBox(height: 14),
-                  InstitutionalInfoCard(
-                    profile: controller.profile.value,
-                    controller: controller,
-                    isTablet: false,
-                  ),
-                  const SizedBox(height: 16),
-                  LibraryActivityGrid(
-                    profile: controller.profile.value,
-                    isTablet: false,
-                  ),
-                  const SizedBox(height: 12),
-                  PriorityReadingCard(
-                    profile: controller.profile.value,
-                    isTablet: false,
-                  ),
+                  Obx(() {
+                    final profile = controller.profile.value;
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        DigitalSmartPassCard(
+                          profile: profile,
+                          controller: controller,
+                          isTablet: false,
+                        ),
+                        const SizedBox(height: 14),
+                        InstitutionalInfoCard(
+                          profile: profile,
+                          controller: controller,
+                          isTablet: false,
+                        ),
+                        const SizedBox(height: 16),
+                        LibraryActivityGrid(
+                          profile: profile,
+                          isTablet: false,
+                        ),
+                        const SizedBox(height: 12),
+                        PriorityReadingCard(
+                          profile: profile,
+                          isTablet: false,
+                        ),
+                      ],
+                    );
+                  }),
                   const SizedBox(height: 16),
                   LibraryServicesCard(
                     controller: controller,
@@ -142,27 +165,35 @@ class ProfileScreen extends StatelessWidget {
                   children: [
                     const ProfileHeaderBar(isTablet: true),
                     const SizedBox(height: 16),
-                    DigitalSmartPassCard(
-                      profile: controller.profile.value,
-                      controller: controller,
-                      isTablet: true,
-                    ),
-                    const SizedBox(height: 16),
-                    InstitutionalInfoCard(
-                      profile: controller.profile.value,
-                      controller: controller,
-                      isTablet: true,
-                    ),
-                    const SizedBox(height: 18),
-                    LibraryActivityGrid(
-                      profile: controller.profile.value,
-                      isTablet: true,
-                    ),
-                    const SizedBox(height: 14),
-                    PriorityReadingCard(
-                      profile: controller.profile.value,
-                      isTablet: true,
-                    ),
+                    Obx(() {
+                      final profile = controller.profile.value;
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          DigitalSmartPassCard(
+                            profile: profile,
+                            controller: controller,
+                            isTablet: true,
+                          ),
+                          const SizedBox(height: 16),
+                          InstitutionalInfoCard(
+                            profile: profile,
+                            controller: controller,
+                            isTablet: true,
+                          ),
+                          const SizedBox(height: 18),
+                          LibraryActivityGrid(
+                            profile: profile,
+                            isTablet: true,
+                          ),
+                          const SizedBox(height: 14),
+                          PriorityReadingCard(
+                            profile: profile,
+                            isTablet: true,
+                          ),
+                        ],
+                      );
+                    }),
                     const SizedBox(height: 18),
                     LibraryServicesCard(
                       controller: controller,
@@ -224,32 +255,35 @@ class ProfileScreen extends StatelessWidget {
                         // Left Column: Smart Pass, Institutional Info, Activity & Priority Book
                         Expanded(
                           flex: 6,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              DigitalSmartPassCard(
-                                profile: controller.profile.value,
-                                controller: controller,
-                                isTablet: true,
-                              ),
-                              const SizedBox(height: 16),
-                              InstitutionalInfoCard(
-                                profile: controller.profile.value,
-                                controller: controller,
-                                isTablet: true,
-                              ),
-                              const SizedBox(height: 18),
-                              LibraryActivityGrid(
-                                profile: controller.profile.value,
-                                isTablet: true,
-                              ),
-                              const SizedBox(height: 14),
-                              PriorityReadingCard(
-                                profile: controller.profile.value,
-                                isTablet: true,
-                              ),
-                            ],
-                          ),
+                          child: Obx(() {
+                            final profile = controller.profile.value;
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                DigitalSmartPassCard(
+                                  profile: profile,
+                                  controller: controller,
+                                  isTablet: true,
+                                ),
+                                const SizedBox(height: 16),
+                                InstitutionalInfoCard(
+                                  profile: profile,
+                                  controller: controller,
+                                  isTablet: true,
+                                ),
+                                const SizedBox(height: 18),
+                                LibraryActivityGrid(
+                                  profile: profile,
+                                  isTablet: true,
+                                ),
+                                const SizedBox(height: 14),
+                                PriorityReadingCard(
+                                  profile: profile,
+                                  isTablet: true,
+                                ),
+                              ],
+                            );
+                          }),
                         ),
 
                         const SizedBox(width: 24),

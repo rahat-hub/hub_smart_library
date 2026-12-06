@@ -109,12 +109,12 @@ class AppStrings {
   static String get tabStudent => isEnglish ? 'Student' : 'শিক্ষার্থী (Student)';
   static String get tabAdmin => isEnglish ? 'Admin (Staff)' : 'অ্যাডমিন (Staff)';
 
-  static String get labelStudentId => isEnglish ? 'Student ID / Roll Number' : 'স্টুডেন্ট আইডি / রোল নম্বর';
-  static String get hintStudentId => 'e.g., CSE-2021-042';
-  static String get defaultStudentId => 'CSE-2021-042';
+  static String get labelStudentId => isEnglish ? 'Username / Student ID' : 'ইউজারনেম / স্টুডেন্ট আইডি';
+  static String get hintStudentId => 'e.g., tajul / CSE-11-001';
+  static String get defaultStudentId => 'tajul';
 
-  static String get labelAdminId => isEnglish ? 'Admin ID / Username' : 'অ্যাডমিন আইডি / ইউজারনেম';
-  static String get hintAdminId => 'e.g., ADM-88412';
+  static String get labelAdminId => isEnglish ? 'Admin Username / ID' : 'অ্যাডমিন ইউজারনেম / আইডি';
+  static String get hintAdminId => 'e.g., sohidul / ADM-101';
 
   static String get labelPassword => isEnglish ? 'University Password or PIN' : 'বিশ্ববিদ্যালয় পাসওয়ার্ড বা পিন';
   static String get forgotPin => isEnglish ? 'Forgot PIN?' : 'পিন ভুলে গেছেন?';

@@ -5,6 +5,7 @@ import '../constants/app_strings.dart';
 import '../models/profile_model.dart';
 import '../routes/app_routes.dart';
 import 'dashboard_controller.dart';
+import 'session_controller.dart';
 
 class ProfileController extends GetxController {
   late Rx<ProfileModel> profile;
@@ -18,7 +19,7 @@ class ProfileController extends GetxController {
     super.onInit();
     final isEn = Get.locale?.languageCode == 'en';
     selectedLanguage.value = isEn ? 'English' : 'বাংলা';
-    profile = ProfileModel.getSampleProfile(isEnglish: isEn).obs;
+    profile = SessionController.to.buildCurrentProfile(isEnglish: isEn).obs;
   }
 
   void toggleBiometric(bool value) {
@@ -43,13 +44,11 @@ class ProfileController extends GetxController {
     final isEn = lang == 'English';
     final newLocale = isEn ? const Locale('en', 'US') : const Locale('bn', 'BD');
     Get.updateLocale(newLocale);
-    profile.value = ProfileModel.getSampleProfile(isEnglish: isEn);
+    profile.value = SessionController.to.buildCurrentProfile(isEnglish: isEn);
 
     if (Get.isRegistered<DashboardController>()) {
       final dash = Get.find<DashboardController>();
-      dash.studentName.value = isEn ? 'Tajul Islam' : 'তাজুল ইসলাম';
-      dash.sessionYear.value = isEn ? '2024-25' : '২০২৪-২৫';
-      dash.pendingFine.value = isEn ? '৳0.00' : '৳০.০০';
+      dash.syncFromSession();
       dash.selectedCategory.value = AppStrings.catAllBooks;
     }
 

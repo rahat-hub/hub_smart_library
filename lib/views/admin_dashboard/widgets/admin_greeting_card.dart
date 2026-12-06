@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import '../../../constants/app_colors.dart';
 import '../../../constants/app_strings.dart';
 import '../../../controllers/admin_dashboard_controller.dart';
+import '../../../controllers/session_controller.dart';
 
 class AdminGreetingCard extends StatelessWidget {
   final AdminDashboardController controller;
@@ -77,66 +79,78 @@ class AdminGreetingCard extends StatelessWidget {
 
               // Name, Title & Status
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Flexible(
-                          child: Text(
-                            AppStrings.adminGreeting,
-                            style: TextStyle(
-                              fontSize: isTablet ? 15.5 : 14.0,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.slateHeading,
+                child: Obx(() {
+                  final admin = SessionController.to.currentAdmin.value;
+                  final greetingText = AppStrings.isEnglish
+                      ? 'Good Morning, ${admin.nameEn}'
+                      : 'শুভ সকাল, ${admin.nameBn}';
+                  final roleText = AppStrings.isEnglish
+                      ? admin.roleEn
+                      : admin.roleBn;
+
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              greetingText,
+                              style: TextStyle(
+                                fontSize: isTablet ? 15.5 : 14.0,
+                                fontWeight: FontWeight.w800,
+                                color: AppColors.slateHeading,
+                              ),
+                              overflow: TextOverflow.ellipsis,
                             ),
-                            overflow: TextOverflow.ellipsis,
                           ),
-                        ),
-                        const SizedBox(width: 6),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFDCFCE7),
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: const Color(0xFFBBF7D0)),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Container(
-                                width: 5,
-                                height: 5,
-                                decoration: const BoxDecoration(
-                                  color: Color(0xFF16A34A),
-                                  shape: BoxShape.circle,
+                          const SizedBox(width: 6),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 7, vertical: 2),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFDCFCE7),
+                              borderRadius: BorderRadius.circular(12),
+                              border:
+                                  Border.all(color: const Color(0xFFBBF7D0)),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Container(
+                                  width: 5,
+                                  height: 5,
+                                  decoration: const BoxDecoration(
+                                    color: Color(0xFF16A34A),
+                                    shape: BoxShape.circle,
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(width: 4),
-                              Text(
-                                AppStrings.serverActiveBadge,
-                                style: const TextStyle(
-                                  fontSize: 9.5,
-                                  fontWeight: FontWeight.bold,
-                                  color: Color(0xFF15803D),
+                                const SizedBox(width: 4),
+                                Text(
+                                  AppStrings.serverActiveBadge,
+                                  style: const TextStyle(
+                                    fontSize: 9.5,
+                                    fontWeight: FontWeight.bold,
+                                    color: Color(0xFF15803D),
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      AppStrings.adminRole,
-                      style: TextStyle(
-                        fontSize: isTablet ? 12 : 11,
-                        color: AppColors.slateSubtitle,
+                        ],
                       ),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
-                ),
+                      const SizedBox(height: 2),
+                      Text(
+                        '$roleText • ${admin.adminId}',
+                        style: TextStyle(
+                          fontSize: isTablet ? 12 : 11,
+                          color: AppColors.slateSubtitle,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  );
+                }),
               ),
             ],
           ),

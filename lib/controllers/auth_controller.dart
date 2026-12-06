@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../constants/app_strings.dart';
+import '../data/user_accounts.dart';
 import '../routes/app_routes.dart';
+import 'admin_dashboard_controller.dart';
+import 'borrowed_books_controller.dart';
+import 'dashboard_controller.dart';
+import 'profile_controller.dart';
+import 'session_controller.dart';
 
 enum UserRole { student, admin }
 
@@ -19,7 +25,7 @@ class AuthController extends GetxController {
   void onInit() {
     super.onInit();
     idController = TextEditingController(text: AppStrings.defaultStudentId);
-    passwordController = TextEditingController(text: '••••••••');
+    passwordController = TextEditingController(text: 'tajul123');
   }
 
   @override
@@ -33,8 +39,10 @@ class AuthController extends GetxController {
     currentRole.value = role;
     if (role == UserRole.student) {
       idController.text = AppStrings.defaultStudentId;
+      passwordController.text = 'tajul123';
     } else {
-      idController.text = 'ADM-88412';
+      idController.text = 'sohidul';
+      passwordController.text = 'sohidul123';
     }
   }
 
@@ -50,16 +58,35 @@ class AuthController extends GetxController {
     idController.clear();
   }
 
+  void _resetUserScopedControllers() {
+    if (Get.isRegistered<DashboardController>()) {
+      Get.delete<DashboardController>(force: true);
+    }
+    if (Get.isRegistered<ProfileController>()) {
+      Get.delete<ProfileController>(force: true);
+    }
+    if (Get.isRegistered<BorrowedBooksController>()) {
+      Get.delete<BorrowedBooksController>(force: true);
+    }
+    if (Get.isRegistered<AdminDashboardController>()) {
+      Get.delete<AdminDashboardController>(force: true);
+    }
+  }
+
   void performLogin() async {
     final id = idController.text.trim();
     final password = passwordController.text.trim();
 
     if (id.isEmpty) {
       Get.snackbar(
-        'সতর্কবার্তা',
+        AppStrings.isEnglish ? 'Warning' : 'সতর্কবার্তা',
         currentRole.value == UserRole.student
-            ? 'দয়া করে স্টুডেন্ট আইডি প্রদান করুন'
-            : 'দয়া করে অ্যাডমিন আইডি প্রদান করুন',
+            ? (AppStrings.isEnglish
+                ? 'Please enter Student Username or ID'
+                : 'দয়া করে স্টুডেন্ট ইউজারনেম বা আইডি প্রদান করুন')
+            : (AppStrings.isEnglish
+                ? 'Please enter Admin Username or ID'
+                : 'দয়া করে অ্যাডমিন ইউজারনেম বা আইডি প্রদান করুন'),
         backgroundColor: const Color(0xFFEF4444),
         colorText: Colors.white,
         snackPosition: SnackPosition.BOTTOM,
@@ -71,8 +98,10 @@ class AuthController extends GetxController {
 
     if (password.isEmpty) {
       Get.snackbar(
-        'সতর্কবার্তা',
-        'দয়া করে আপনার পাসওয়ার্ড বা পিন প্রদান করুন',
+        AppStrings.isEnglish ? 'Warning' : 'সতর্কবার্তা',
+        AppStrings.isEnglish
+            ? 'Please enter your password or PIN'
+            : 'দয়া করে আপনার পাসওয়ার্ড বা পিন প্রদান করুন',
         backgroundColor: const Color(0xFFEF4444),
         colorText: Colors.white,
         snackPosition: SnackPosition.BOTTOM,
@@ -83,8 +112,49 @@ class AuthController extends GetxController {
     }
 
     isLoading.value = true;
-    await Future.delayed(const Duration(milliseconds: 1200));
+    await Future.delayed(const Duration(milliseconds: 900));
     isLoading.value = false;
+
+    final isAdminRole = currentRole.value == UserRole.admin;
+    final StudentAccount? matchedStudent = isAdminRole
+        ? null
+        : UserAccounts.authenticateStudent(id, password);
+    final AdminAccount? matchedAdmin = isAdminRole
+        ? UserAccounts.authenticateAdmin(id, password)
+        : null;
+
+    if ((!isAdminRole && matchedStudent == null) ||
+        (isAdminRole && matchedAdmin == null)) {
+      Get.snackbar(
+        AppStrings.isEnglish ? 'Login Failed' : 'লগইন ব্যর্থ হয়েছে',
+        AppStrings.isEnglish
+            ? 'Invalid username/ID or password. Check LOGIN_CREDENTIALS.md.'
+            : 'ভুল ইউজারনেম/আইডি অথবা পাসওয়ার্ড। সঠিক তথ্য দিয়ে আবার চেষ্টা করুন।',
+        backgroundColor: const Color(0xFFDC2626),
+        colorText: Colors.white,
+        snackPosition: SnackPosition.BOTTOM,
+        margin: const EdgeInsets.all(16),
+        borderRadius: 12,
+        duration: const Duration(seconds: 3),
+      );
+      return;
+    }
+
+    _resetUserScopedControllers();
+    if (matchedStudent != null) {
+      SessionController.to.loginStudent(matchedStudent);
+    } else if (matchedAdmin != null) {
+      SessionController.to.loginAdmin(matchedAdmin);
+    }
+
+    final isEn = AppStrings.isEnglish;
+    final welcomeName = matchedStudent != null
+        ? (isEn
+            ? '${matchedStudent.nameEn} (${matchedStudent.studentId})'
+            : '${matchedStudent.nameBn} (${matchedStudent.studentId})')
+        : (isEn
+            ? '${matchedAdmin!.nameEn} (${matchedAdmin.adminId})'
+            : '${matchedAdmin!.nameBn} (${matchedAdmin.adminId})');
 
     Get.dialog(
       Dialog(
@@ -109,9 +179,9 @@ class AuthController extends GetxController {
                 ),
               ),
               const SizedBox(height: 18),
-              const Text(
-                'সফলভাবে লগইন হয়েছে!',
-                style: TextStyle(
+              Text(
+                isEn ? 'Login Successful!' : 'সফলভাবে লগইন হয়েছে!',
+                style: const TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                   color: Color(0xFF0F172A),
@@ -119,7 +189,9 @@ class AuthController extends GetxController {
               ),
               const SizedBox(height: 8),
               Text(
-                'স্বাগতম, ${idController.text}\nলাইব্রেরি ড্যাশবোর্ডে আপনাকে স্বাগতম।',
+                isEn
+                    ? 'Welcome, $welcomeName\nWelcome to your Library Dashboard.'
+                    : 'স্বাগতম, $welcomeName\nলাইব্রেরি ড্যাশবোর্ডে আপনাকে স্বাগতম।',
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 14,
@@ -132,10 +204,10 @@ class AuthController extends GetxController {
                 child: ElevatedButton(
                   onPressed: () {
                     Get.back();
-                    if (currentRole.value == UserRole.admin) {
-                      Get.offNamed(AppRoutes.adminDashboard);
+                    if (isAdminRole) {
+                      Get.offAllNamed(AppRoutes.adminDashboard);
                     } else {
-                      Get.offNamed(AppRoutes.dashboard);
+                      Get.offAllNamed(AppRoutes.dashboard);
                     }
                   },
                   style: ElevatedButton.styleFrom(
@@ -146,9 +218,12 @@ class AuthController extends GetxController {
                     ),
                     padding: const EdgeInsets.symmetric(vertical: 14),
                   ),
-                  child: const Text(
-                    'ড্যাশবোর্ডে প্রবেশ করুন',
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                  child: Text(
+                    isEn ? 'Enter Dashboard' : 'ড্যাশবোর্ডে প্রবেশ করুন',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 15,
+                    ),
                   ),
                 ),
               ),
@@ -210,10 +285,11 @@ class AuthController extends GetxController {
             ElevatedButton.icon(
               onPressed: () {
                 Get.back();
-                idController.text = 'CSE-2021-042';
+                idController.text = 'CSE-11-001';
+                passwordController.text = 'tajul123';
                 Get.snackbar(
                   'কার্ড সনাক্ত হয়েছে',
-                  'স্টুডেন্ট আইডি: CSE-2021-042 স্বয়ংক্রিয়ভাবে পূরণ করা হয়েছে',
+                  'স্টুডেন্ট আইডি: CSE-11-001 স্বয়ংক্রিয়ভাবে পূরণ করা হয়েছে',
                   backgroundColor: const Color(0xFF10B981),
                   colorText: Colors.white,
                   snackPosition: SnackPosition.BOTTOM,

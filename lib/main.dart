@@ -3,11 +3,13 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'constants/app_colors.dart';
 import 'constants/app_strings.dart';
+import 'controllers/session_controller.dart';
 import 'localization/app_translations.dart';
 import 'routes/app_routes.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  Get.put(SessionController(), permanent: true);
   runApp(const HubSmartLibraryApp());
 }
 
